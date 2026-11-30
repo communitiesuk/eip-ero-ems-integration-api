@@ -41,6 +41,7 @@ extra["junitJupiterVersion"] = "6.0.3"
 // EROPSPT-801: Pinned versions which resolve vulnerabilities - these should be reviewed when upgrading springboot.
 extra["tomcat.version"] = "11.0.29"
 extra["logback.version"] = "1.6.5"
+extra["hibernate.version"] = "7.4.17.Final"
 
 allOpen {
     annotations("jakarta.persistence.Entity", "jakarta.persistence.MappedSuperclass", "jakarta.persistence.Embedabble")
