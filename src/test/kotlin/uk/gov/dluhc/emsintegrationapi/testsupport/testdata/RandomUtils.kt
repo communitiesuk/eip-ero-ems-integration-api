@@ -5,6 +5,7 @@ import org.apache.commons.lang3.RandomUtils
 import uk.gov.dluhc.emsintegrationapi.testsupport.testdata.DataFaker.Companion.faker
 import java.time.Instant
 import java.time.LocalDate
+import java.time.ZoneOffset
 import java.time.temporal.ChronoUnit.SECONDS
 import java.util.concurrent.TimeUnit
 import kotlin.random.Random
@@ -22,9 +23,8 @@ fun getRandomIpAddress(): String =
 
 fun getPastDateTime(days: Int = MIN_LENGTH): Instant =
     faker
-        .date()
-        .past(days, TimeUnit.DAYS)
-        .toInstant()
+        .timeAndDate()
+        .past(days.toLong(), TimeUnit.DAYS)
         .truncatedTo(SECONDS)
 
 fun getRandomGssCode() = "E${RandomStringUtils.secure().nextNumeric(8)}"
@@ -35,10 +35,8 @@ fun getRandomEmailAddress(): String = "contact@${getRandomEroId().replaceSpacesW
 
 fun getRandomDOB(): LocalDate =
     faker
-        .date()
+        .timeAndDate()
         .birthday(MIN_AGE, MAX_AGE)
-        .toLocalDateTime()
-        .toLocalDate()
 
 fun getRandomString(length: Int = MIN_LENGTH): String = RandomStringUtils.secure().nextAlphabetic(length)
 
@@ -46,9 +44,9 @@ fun getRandomAlphaNumeric(maxLength: Int = MIN_LENGTH): String = RandomStringUti
 
 fun getRandomPastDate(inDays: Int = MIN_LENGTH): LocalDate =
     faker
-        .date()
-        .past(inDays, TimeUnit.DAYS)
-        .toLocalDateTime()
+        .timeAndDate()
+        .past(inDays.toLong(), TimeUnit.DAYS)
+        .atZone(ZoneOffset.UTC)
         .toLocalDate()
 
 fun randomHexadecimalString(size: Int): String {
