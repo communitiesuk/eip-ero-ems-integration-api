@@ -11,19 +11,19 @@ class MySQLContainerConfiguration : MySQLContainer(MYSQL_IMAGE) {
         private const val USER = "root"
         private const val PASSWORD = "password"
         private const val DATASOURCE_URL = "spring.datasource.url"
-        private var container: MySQLContainerConfiguration? = getInstance()
+        private var container: MySQLContainer? = getInstance()
 
-        fun getInstance(): MySQLContainerConfiguration {
+        fun getInstance(): MySQLContainer {
             if (container == null) {
-                container = MySQLContainerConfiguration().apply {
-                    withDatabaseName(DATABASE)
-                    withUsername(USER)
-                    withPassword(PASSWORD)
-                    withReuse(true)
-                    withCreateContainerCmdModifier { it.withName("ems-integration-api-integration-test-mysql") }
-                    start()
-                    System.setProperty(DATASOURCE_URL, jdbcUrl)
-                }
+                container = MySQLContainerConfiguration().withDatabaseName(DATABASE)
+                    .withUsername(USER)
+                    .withPassword(PASSWORD)
+                    .withReuse(true)
+                    .withCreateContainerCmdModifier { it.withName("ems-integration-api-integration-test-mysql") }
+                    .also {
+                        it.start()
+                        System.setProperty(DATASOURCE_URL, it.jdbcUrl)
+                    }
             }
             return container!!
         }
