@@ -1,19 +1,19 @@
 package uk.gov.dluhc.emsintegrationapi.config
 
 import org.springframework.context.annotation.Configuration
-import org.testcontainers.containers.MySQLContainer
+import org.testcontainers.mysql.MySQLContainer
 
 @Configuration
-class MySQLContainerConfiguration : MySQLContainer<MySQLContainerConfiguration>(MYSQL_IMAGE) {
+class MySQLContainerConfiguration : MySQLContainer(MYSQL_IMAGE) {
     companion object {
         private const val MYSQL_IMAGE = "mysql:8.2"
         private const val DATABASE = "ems_integration_application"
         private const val USER = "root"
         private const val PASSWORD = "password"
         private const val DATASOURCE_URL = "spring.datasource.url"
-        private var container: MySQLContainerConfiguration? = getInstance()
+        private var container: MySQLContainer? = getInstance()
 
-        fun getInstance(): MySQLContainerConfiguration {
+        fun getInstance(): MySQLContainer {
             if (container == null) {
                 container = MySQLContainerConfiguration().withDatabaseName(DATABASE)
                     .withUsername(USER)
