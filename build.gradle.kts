@@ -129,14 +129,14 @@ dependencies {
     implementation("com.github.ben-manes.caffeine:caffeine")
 
     // Scheduling
-    implementation("net.javacrumbs.shedlock:shedlock-spring:7.11.0")
-    implementation("net.javacrumbs.shedlock:shedlock-provider-jdbc-template:7.11.0")
+    implementation("net.javacrumbs.shedlock:shedlock-spring:7.12.0")
+    implementation("net.javacrumbs.shedlock:shedlock-provider-jdbc-template:7.12.0")
 
     // tests
     testImplementation("software.amazon.awssdk:sqs") // required to send messages to a queue, which we only need to do in test at the moment
     testImplementation("org.springframework.boot:spring-boot-starter-test")
     testImplementation("org.mockito.kotlin:mockito-kotlin:6.4.0")
-    testImplementation("net.datafaker:datafaker:2.7.0")
+    testImplementation("net.datafaker:datafaker:3.0.0")
     testImplementation("org.springframework.security:spring-security-test")
     testImplementation("org.springframework.boot:spring-boot-starter-restclient-test")
     testImplementation("org.springframework.boot:spring-boot-data-jpa-test")
@@ -145,10 +145,10 @@ dependencies {
     testImplementation("org.testcontainers:testcontainers-junit-jupiter:2.0.5")
     testImplementation("org.testcontainers:testcontainers:2.0.5")
     testImplementation("org.testcontainers:testcontainers-mysql:2.0.5")
-    testImplementation("org.awaitility:awaitility-kotlin:4.3.0")
+    testImplementation("org.awaitility:awaitility-kotlin:4.4.0")
 
     testImplementation("org.wiremock.integrations:wiremock-spring-boot-standalone:4.4.3")
-    testImplementation("net.datafaker:datafaker:2.7.0")
+    testImplementation("net.datafaker:datafaker:3.0.0")
 
     // AWS library to support tests
     testImplementation("software.amazon.awssdk:auth")
