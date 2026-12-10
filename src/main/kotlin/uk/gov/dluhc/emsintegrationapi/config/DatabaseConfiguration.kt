@@ -4,6 +4,7 @@ import com.zaxxer.hikari.HikariDataSource
 import jakarta.persistence.EntityManagerFactory
 import org.springframework.beans.factory.annotation.Qualifier
 import org.springframework.beans.factory.annotation.Value
+import org.springframework.boot.context.properties.ConfigurationProperties
 import org.springframework.boot.jdbc.DataSourceBuilder
 import org.springframework.boot.jdbc.autoconfigure.DataSourceProperties
 import org.springframework.context.annotation.Bean
@@ -18,8 +19,9 @@ import javax.sql.DataSource
 /**
  * This config sets up two DB connection pools for two DataSources - one read-only and one read-write, and
  * integrates them into JPA to be used according to the transaction type.
- * This is necessary to use both the reader and writer Aurora instances, as currently the AWS JDBC library
- * doesn't support splitting the queries on type.
+ * Both pools are bound to the spring.datasource.hikari.* properties.
+ * This is necessary to use both the reader and writer Aurora instances. (The AWS Advanced JDBC Wrapper's
+ * readWriteSplitting plugin could replace this in future, but it is not currently used.)
  */
 @Configuration
 class DatabaseConfiguration(
@@ -38,6 +40,7 @@ class DatabaseConfiguration(
 
     @Bean
     @Qualifier("readWriteDataSource")
+    @ConfigurationProperties(prefix = "spring.datasource.hikari")
     fun readWriteDataSource(): HikariDataSource = createDataSource(
         requireNotNull(dataSourceProperties.url) {
             "Database URL must be configured via spring.datasource.url property"
@@ -46,6 +49,7 @@ class DatabaseConfiguration(
 
     @Bean
     @Qualifier("readOnlyDataSource")
+    @ConfigurationProperties(prefix = "spring.datasource.hikari")
     fun readOnlyDataSource(
         @Value("\${spring.datasource.readOnlyUrl}") readOnlyUrl: String
     ): HikariDataSource = createDataSource(readOnlyUrl) as HikariDataSource
