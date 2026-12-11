@@ -16,7 +16,7 @@ plugins {
     kotlin("plugin.spring") version "2.5.0"
     kotlin("plugin.jpa") version "2.5.0"
     kotlin("plugin.allopen") version "2.5.0"
-    id("org.jlleitschuh.gradle.ktlint") version "14.2.0"
+    id("org.jlleitschuh.gradle.ktlint") version "15.0.0"
     id("org.openapi.generator") version "7.28.0"
     id("org.owasp.dependencycheck") version "13.0.0"
     id("org.liquibase.gradle") version "3.1.1"
@@ -121,7 +121,7 @@ dependencies {
     implementation("io.awspring.cloud:spring-cloud-aws-starter")
     implementation("io.awspring.cloud:spring-cloud-aws-starter-sqs")
 
-    implementation("io.github.acm19:aws-request-signing-apache-interceptor:4.0.1")
+    implementation("io.github.acm19:aws-request-signing-apache-interceptor:4.0.2")
     implementation("org.apache.httpcomponents.client5:httpclient5")
 
     // caching
