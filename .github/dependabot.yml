@@ -15,6 +15,15 @@ updates:
     # Ignore libs-api dependencies
     ignore:
       - dependency-name: "uk.gov.dluhc*"
+      # EROPSPT-818: Hold jackson on the 3.1 and 2.21 LTS lines, allowing patch updates only.
+      - dependency-name: "tools.jackson.*"
+        update-types:
+          - "version-update:semver-minor"
+          - "version-update:semver-major"
+      - dependency-name: "com.fasterxml.jackson.*"
+        update-types:
+          - "version-update:semver-minor"
+          - "version-update:semver-major"
     groups:
       # Group all gradle security updates
       gradle-security-updates:

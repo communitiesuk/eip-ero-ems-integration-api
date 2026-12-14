@@ -44,6 +44,9 @@ extra["junitJupiterVersion"] = "6.0.3"
 extra["tomcat.version"] = "11.0.29"
 extra["logback.version"] = "1.6.5"
 extra["hibernate.version"] = "7.4.17.Final"
+extra["netty.version"] = "4.2.22.Final"
+extra["jackson-bom.version"] = "3.1.10"
+extra["jackson-2-bom.version"] = "2.21.10"
 
 allOpen {
     annotations("jakarta.persistence.Entity", "jakarta.persistence.MappedSuperclass", "jakarta.persistence.Embedabble")
@@ -82,9 +85,9 @@ dependencies {
     kapt("org.mapstruct:mapstruct-processor:1.6.3")
 
     // internal libs
-    implementation("uk.gov.dluhc:logging-library:4.7.0")
-    implementation("uk.gov.dluhc:messaging-support-library:3.9.0")
-    implementation("uk.gov.dluhc:email-client:1.6.0")
+    implementation("uk.gov.dluhc:logging-library:4.8.0")
+    implementation("uk.gov.dluhc:messaging-support-library:3.10.0")
+    implementation("uk.gov.dluhc:email-client:1.7.0")
 
     // api
     implementation("org.springframework.boot:spring-boot-starter-actuator")
@@ -156,8 +159,8 @@ dependencies {
     testImplementation("io.jsonwebtoken:jjwt-impl:0.13.0")
     testImplementation("io.jsonwebtoken:jjwt-jackson:0.13.0")
     // EROPSPT-733: Jackson v2 packages used by jjwt, should be reviewed if upgrading jjwt-jackson
-    testImplementation("com.fasterxml.jackson.core:jackson-databind:2.23.0")
-    testImplementation("com.fasterxml.jackson.core:jackson-core:2.23.0")
+    testImplementation("com.fasterxml.jackson.core:jackson-databind")
+    testImplementation("com.fasterxml.jackson.core:jackson-core")
 
     // Logging
     runtimeOnly("net.logstash.logback:logstash-logback-encoder:9.0")
