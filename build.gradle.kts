@@ -45,6 +45,8 @@ extra["tomcat.version"] = "11.0.29"
 extra["logback.version"] = "1.6.5"
 extra["hibernate.version"] = "7.4.17.Final"
 extra["netty.version"] = "4.2.22.Final"
+extra["jackson-bom.version"] = "3.1.10"
+extra["jackson-2-bom.version"] = "2.23.1"
 
 allOpen {
     annotations("jakarta.persistence.Entity", "jakarta.persistence.MappedSuperclass", "jakarta.persistence.Embedabble")
@@ -157,8 +159,8 @@ dependencies {
     testImplementation("io.jsonwebtoken:jjwt-impl:0.13.0")
     testImplementation("io.jsonwebtoken:jjwt-jackson:0.13.0")
     // EROPSPT-733: Jackson v2 packages used by jjwt, should be reviewed if upgrading jjwt-jackson
-    testImplementation("com.fasterxml.jackson.core:jackson-databind:2.23.0")
-    testImplementation("com.fasterxml.jackson.core:jackson-core:2.23.0")
+    testImplementation("com.fasterxml.jackson.core:jackson-databind:2.23.1")
+    testImplementation("com.fasterxml.jackson.core:jackson-core:2.23.1")
 
     // Logging
     runtimeOnly("net.logstash.logback:logstash-logback-encoder:9.0")
