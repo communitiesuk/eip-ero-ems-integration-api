@@ -20,6 +20,11 @@ spring:
       exception-override-class-name: software.amazon.jdbc.util.HikariCPSQLException
       data-source-properties:
         sessionVariables: max_execution_time=45000
+  jpa:
+    properties:
+      hibernate:
+        connection:
+          handling_mode: DELAYED_ACQUISITION_AND_RELEASE_AFTER_TRANSACTION
 
   liquibase:
     change-log: classpath:db/changelog/db.changelog-master.yaml
