@@ -24,6 +24,8 @@ updates:
         update-types:
           - "version-update:semver-minor"
           - "version-update:semver-major"
+      # TODO EROPSPT-786: Remove when migrated to ktfmt
+      - dependency-name: "org.jlleitschuh.gradle.ktlint"
     groups:
       # Group all gradle security updates
       gradle-security-updates:
