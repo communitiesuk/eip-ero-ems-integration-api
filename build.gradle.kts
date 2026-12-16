@@ -24,7 +24,7 @@ plugins {
 
 buildscript {
     dependencies {
-        classpath("org.liquibase:liquibase-core:5.0.4")
+        classpath("org.liquibase:liquibase-core:5.0.5")
     }
 }
 
