@@ -124,7 +124,7 @@ dependencies {
     implementation("io.awspring.cloud:spring-cloud-aws-starter")
     implementation("io.awspring.cloud:spring-cloud-aws-starter-sqs")
 
-    implementation("io.github.acm19:aws-request-signing-apache-interceptor:4.0.1")
+    implementation("io.github.acm19:aws-request-signing-apache-interceptor:4.0.2")
     implementation("org.apache.httpcomponents.client5:httpclient5")
 
     // caching
